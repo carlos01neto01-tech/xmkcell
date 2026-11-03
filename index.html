@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Assistência técnica especializada para celulares e notebooks. Diagnóstico transparente, equipe qualificada e cuidado em cada reparo.">
   <title>XMK Cell — Assistência técnica que resolve</title>
-  <link rel="preload" as="image" href="assets/xmk-oficina.png">
+  <link rel="preload" as="image" href="assets/xmk-oficina.png" media="(min-width: 481px)">
+  <link rel="preload" as="image" href="assets/xmk-hero-mobile.png" media="(max-width: 480px)">
   <style>
     :root {
       color-scheme: light;
@@ -41,8 +42,10 @@
     /* Part 1 — hero */
     .hero {
       position: relative; isolation: isolate; display: flex; min-height: min(790px, 92svh);
-      align-items: center; overflow: hidden; background: #11151b url("assets/xmk-oficina.png") center 42% / cover no-repeat;
+      align-items: center; overflow: hidden; background: #f4f5f7;
     }
+    .hero__visual { position: absolute; z-index: -2; inset: 0; display: block; }
+    .hero__visual img { width: 100%; height: 100%; object-fit: contain; object-position: right center; }
     .hero::before {
       position: absolute; z-index: -1; inset: 0; content: "";
       background: linear-gradient(90deg, rgba(255,255,255,.99) 0%, rgba(255,255,255,.94) 28%, rgba(255,255,255,.72) 45%, rgba(255,255,255,.08) 70%, rgba(0,0,0,.12) 100%);
@@ -51,7 +54,7 @@
       position: absolute; z-index: -1; inset: 0; content: "";
       background: linear-gradient(0deg, rgba(9,14,22,.18), transparent 32%);
     }
-    .hero__content { padding-block: 88px; max-width: 650px; }
+    .hero__content { position: relative; z-index: 1; padding-block: 88px; }
     .brand-lockup { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 36px; font-weight: 800; letter-spacing: -.055em; }
     .brand-lockup__mark {
       display: grid; width: 38px; height: 38px; place-items: center; border: 2px solid currentColor; border-radius: 11px;
@@ -142,7 +145,7 @@
 
     @media (max-width: 760px) {
       .wrap { width: min(calc(100% - 40px), var(--content)); }
-      .hero { min-height: 780px; min-height: min(840px, 96svh); align-items: flex-start; background-position: 55% center; }
+      .hero { min-height: min(840px, 96svh); align-items: flex-start; }
       .hero::before { background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 54%, rgba(255,255,255,.76) 73%, rgba(255,255,255,.2) 88%, rgba(255,255,255,.04) 100%); }
       .hero__content { padding-block: 34px 360px; }
       .brand-lockup { margin-bottom: 38px; }
@@ -165,12 +168,14 @@
       .trust-card p { font-size: 15px; }
     }
     @media (max-width: 480px) {
-      .wrap { width: calc(100% - 36px); }
-      .hero { min-height: 760px; min-height: 94svh; background-position: 55% center; }
-      .hero__content { padding-top: 25px; padding-bottom: 315px; }
+      .wrap { width: calc(100% - 48px); }
+      .hero { min-height: 94svh; align-items: flex-start; background: #fff; }
+      .hero::before, .hero::after { background: none; }
+      .hero__visual img { object-fit: contain; object-position: center top; }
+      .hero__content { width: calc(100% - 48px); max-width: none; margin: 120vw auto 0; padding: 0 0 34px; }
       .hero__kicker, .eyebrow { font-size: 8px; letter-spacing: .11em; }
-      .hero h1 { max-width: 235px; font-size: clamp(39px, 11vw, 46px); }
-      .hero__description { font-size: 17px; }
+      .hero h1 { max-width: 310px; margin-left: 0; font-size: clamp(39px, 11vw, 46px); }
+      .hero__description { max-width: 330px; margin-left: 0; font-size: 17px; }
       .button { min-height: 54px; padding-inline: 23px; font-size: 15px; }
       .brands__heading, .trust__heading { font-size: 36px; }
       .brand-logo { height: 52px; }
@@ -204,6 +209,10 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <main id="conteudo">
     <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero__visual" aria-hidden="true">
+        <source media="(max-width: 480px)" srcset="assets/xmk-hero-mobile.png">
+        <img src="assets/xmk-oficina.png" alt="">
+      </picture>
       <div class="wrap hero__content">
         <div class="brand-lockup" aria-label="XMK Cell">
           <span class="brand-lockup__mark" aria-hidden="true">X</span>
