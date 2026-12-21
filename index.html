@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#070d16">
+
   <meta name="description" content="Assistência técnica especializada para celulares e notebooks. Diagnóstico transparente, equipe qualificada e cuidado em cada reparo.">
+
   <title>XMK Cell — Assistência técnica que resolve</title>
-  <link rel="preload" as="image" href="assets/xmk-oficina.png" media="(min-width: 481px)">
-  <link rel="preload" as="image" href="assets/xmk-hero-mobile.png" media="(max-width: 480px)">
+
   <style>
     :root {
       color-scheme: light;
@@ -20,287 +21,2362 @@
       --content: 1120px;
       --ease: cubic-bezier(.2,.75,.2,1);
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
     body {
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
     .skip-link {
-      position: fixed; z-index: 20; top: 12px; left: 12px; padding: 12px 16px;
-      transform: translateY(-160%); border-radius: 10px; color: white; background: var(--blue);
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 12px 16px;
+      transform: translateY(-160%);
+      border-radius: 10px;
+      color: white;
+      background: var(--blue);
     }
-    .skip-link:focus { transform: translateY(0); }
-    .wrap { width: min(calc(100% - 64px), var(--content)); margin-inline: auto; }
 
-    /* Part 1 — hero */
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(calc(100% - 64px), var(--content));
+      margin-inline: auto;
+    }
+
+    /* ==========================================
+       PRIMEIRA SEÇÃO — EXPERIÊNCIA IMERSIVA
+       ========================================== */
+
     .hero {
-      position: relative; isolation: isolate; display: flex; min-height: min(790px, 92svh);
-      align-items: center; overflow: hidden; background: #f4f5f7;
+      --night: #070d16;
+      position: relative;
+      color: #fff;
+      background: var(--night);
     }
-    .hero__visual { position: absolute; z-index: -2; inset: 0; display: block; }
-    .hero__visual img { width: 100%; height: 100%; object-fit: contain; object-position: right center; }
-    .hero::before {
-      position: absolute; z-index: -1; inset: 0; content: "";
-      background: linear-gradient(90deg, rgba(255,255,255,.99) 0%, rgba(255,255,255,.94) 28%, rgba(255,255,255,.72) 45%, rgba(255,255,255,.08) 70%, rgba(0,0,0,.12) 100%);
+
+    /* Distância de rolagem da animação */
+
+    .js .hero.has-video::after {
+      content: "";
+      display: block;
+      height: 165vh;
+      height: clamp(740px, 165svh, 1900px);
     }
-    .hero::after {
-      position: absolute; z-index: -1; inset: 0; content: "";
-      background: linear-gradient(0deg, rgba(9,14,22,.18), transparent 32%);
+
+    .hero__stage {
+      display: grid;
+      position: sticky;
+      top: 0;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100dvh;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at 63% 45%,
+        #162435,
+        var(--night) 69%
+      );
     }
-    .hero__content { position: relative; z-index: 1; padding-block: 88px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 36px; font-weight: 800; letter-spacing: -.055em; }
+
+    .hero__visual {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .no-js .hero__visual > video {
+      display: none;
+    }
+
+    /* Vídeo desktop */
+
+    .hero__visual video {
+      position: absolute;
+      top: 50%;
+      left: 61.5%;
+      display: block;
+      width: min(94vw, 194vh);
+      width: min(94vw, 194svh);
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      transform: translate(-54%, -50%);
+
+      -webkit-mask-image: linear-gradient(
+        0deg,
+        transparent,
+        #000 15%,
+        #000 90%,
+        transparent
+      );
+
+      mask-image: linear-gradient(
+        0deg,
+        transparent,
+        #000 15%,
+        #000 90%,
+        transparent
+      );
+    }
+
+    /* Integração do vídeo com o fundo */
+
+    .hero__visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        var(--night) 11%,
+        rgba(7,13,22,.96) 23%,
+        rgba(7,13,22,.8) 35%,
+        transparent 53%
+      );
+    }
+
+    .hero__content {
+      position: relative;
+      width: min(85%, 1480px);
+      padding-block: clamp(38px, 8vh, 106px);
+    }
+
+    /* Identidade XMK */
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: clamp(26px, 5.4vh, 70px);
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
     .brand-lockup__mark {
-      display: grid; width: 38px; height: 38px; place-items: center; border: 2px solid currentColor; border-radius: 11px;
-      font-size: 19px; line-height: 1; transform: rotate(-5deg);
+      display: grid;
+      width: 24px;
+      height: 36px;
+      place-items: center;
+      border: 2px solid currentColor;
+      border-radius: 6px;
+      font-size: 23px;
+      line-height: 1;
+      transform: rotate(-5deg);
     }
-    .brand-lockup__name { font-size: 24px; }
-    .brand-lockup__name span { color: var(--blue); }
-    .hero__kicker, .eyebrow {
-      display: flex; align-items: center; gap: 12px; margin: 0 0 19px; color: #6d7079;
-      font-size: 11px; font-weight: 750; letter-spacing: .22em; line-height: 1.4; text-transform: uppercase;
+
+    .brand-lockup__name {
+      font-size: 24px;
     }
-    .hero__kicker::before, .eyebrow::before { width: 4px; height: 20px; border-radius: 4px; background: var(--blue); content: ""; box-shadow: 0 0 15px rgba(8,117,255,.55); }
-    h1, h2, h3, p { margin-top: 0; }
-    .hero h1 { max-width: 620px; margin-bottom: 22px; font-size: clamp(48px, 6.4vw, 78px); font-weight: 820; letter-spacing: -.065em; line-height: .96; }
-    .hero h1 .accent { display: block; color: var(--blue); }
-    .hero__description { max-width: 480px; margin-bottom: 28px; color: #282a30; font-size: clamp(18px, 2vw, 22px); line-height: 1.34; }
+
+    .brand-lockup__name span {
+      color: #278cff;
+    }
+
+    .hero__kicker,
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 19px;
+      color: #6d7079;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .hero__kicker::before,
+    .eyebrow::before {
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--blue);
+      content: "";
+      box-shadow: 0 0 15px rgba(8,117,255,.55);
+    }
+
+    .hero__kicker {
+      color: #b9cede;
+      font-size: clamp(9px, .82vw, 12px);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    /* Título principal */
+
+    .hero h1 {
+      margin-bottom: clamp(16px, 2.7vh, 28px);
+      font-size: clamp(40px, min(6.15vw, 9.6vh), 102px);
+      font-weight: 760;
+      letter-spacing: -.038em;
+      line-height: 1;
+    }
+
+    .hero h1 .accent {
+      display: block;
+      color: #298cff;
+    }
+
+    .hero__description {
+      max-width: min(31vw, 22em);
+      margin-bottom: clamp(19px, 3.5vh, 36px);
+      color: #d7e0ec;
+      font-size: clamp(16px, 1.55vw, 23px);
+      line-height: 1.38;
+      text-wrap: balance;
+    }
+
+    /* Botão principal */
+
     .button {
-      display: inline-flex; min-height: 58px; align-items: center; justify-content: center; gap: 12px;
-      padding: 0 28px; border: 0; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #1782ff, #0867f5);
-      box-shadow: 0 12px 30px rgba(8,117,255,.22); font: inherit; font-size: 17px; font-weight: 760; text-decoration: none;
-      transition: transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s var(--ease);
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+
+      background: linear-gradient(
+        135deg,
+        #0875ff,
+        #075ade
+      );
+
+      box-shadow: 0 12px 30px rgba(8,117,255,.22);
+
+      font: inherit;
+      font-size: 17px;
+      font-weight: 760;
+      text-decoration: none;
+
+      transition:
+        transform .25s var(--ease),
+        box-shadow .25s var(--ease),
+        filter .25s var(--ease);
     }
-    .button:hover { transform: translateY(-3px); box-shadow: 0 17px 34px rgba(8,117,255,.3); filter: saturate(1.08); }
-    .button:focus-visible, a:focus-visible { outline: 3px solid #7db8ff; outline-offset: 4px; }
-    .button svg { width: 18px; height: 18px; }
-    .hero__note { margin: 14px 0 0; color: #565963; font-size: 13px; }
 
-    /* Part 2 — brands */
-    .brands { position: relative; overflow: hidden; padding: 76px 0 72px; color: #fff; background: radial-gradient(ellipse at 100% 16%, rgba(8,117,255,.23), transparent 34%), #171719; }
-    .brands .eyebrow, .trust .eyebrow { color: #aeb0b7; }
-    .brands__heading { max-width: 950px; margin: 0 auto 42px 0; font-size: clamp(35px, 5vw, 59px); font-weight: 780; letter-spacing: -.055em; line-height: 1.02; }
-    .brands__heading .accent { color: var(--blue-bright); }
-    .marquee { position: relative; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-    .marquee__track { display: flex; width: max-content; align-items: center; animation: marquee 34s linear infinite; will-change: transform; }
-    .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
-    .marquee__group { display: flex; flex: none; align-items: center; gap: clamp(38px, 6vw, 76px); padding: 7px clamp(38px, 6vw, 76px) 7px 0; }
-    .brand-logo { display: grid; width: clamp(105px, 13vw, 148px); height: 62px; flex: none; place-items: center; }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-logo--apple { width: 58px; }
-    .brand-logo--motorola { width: 115px; }
-    .brand-logo--lg { width: 112px; }
-    .brand-logo--asus { width: 112px; }
-    .brand-logo--poco { width: 95px; }
-    .brand-logo--redmi { width: 104px; }
-    .brand-logo--samsung { width: 120px; }
-    .brand-logo--xiaomi { width: 130px; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    .brands__footnote { margin: 24px 0 0; color: #94969e; font-size: 13px; }
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 17px 34px rgba(8,117,255,.3);
+      filter: saturate(1.08);
+    }
 
-    /* Part 3 — common issues */
-    .issues { padding: 96px 0 104px; background: linear-gradient(180deg, #fff 0%, #f1f2f5 100%); }
-    .section-heading { max-width: 850px; margin: 0 auto 52px; text-align: center; }
-    .section-heading .eyebrow { justify-content: center; }
-    .section-heading h2 { margin-bottom: 0; font-size: clamp(36px, 5.2vw, 60px); font-weight: 790; letter-spacing: -.06em; line-height: 1.04; }
-    .section-heading h2 .accent { color: var(--blue); }
-    .issues__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px 16px; }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #7db8ff;
+      outline-offset: 4px;
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Indicador de progresso da rolagem */
+
+    .hero__cue {
+      display: none;
+      position: absolute;
+      left: 61.5%;
+      bottom: max(2.6vh, 15px);
+      width: 44px;
+      height: 44px;
+      transform: translateX(-50%);
+      color: white;
+      border-radius: 50%;
+      background: rgb(4 13 26 / 30%);
+      filter: drop-shadow(0 2px 4px #030a14);
+    }
+
+    .js .has-video .hero__cue {
+      display: block;
+    }
+
+    .hero__cue svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero__cue:hover {
+      background: #135aaa;
+    }
+
+    .hero__progress {
+      stroke: #369aff;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+
+    /* ==========================================
+       FAIXA CONTÍNUA — DIFERENCIAIS XMK
+       ========================================== */
+
+    .qualities {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: #0764e9;
+    }
+
+    .qualities__track {
+      display: flex;
+      width: max-content;
+    }
+
+    .qualities__list {
+      display: flex;
+      flex: none;
+      min-width: 100vw;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      justify-content: space-around;
+      list-style: none;
+    }
+
+    .qualities__list li {
+      flex: 1 0 auto;
+      display: flex;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      gap: .55em;
+      padding: 1.1em clamp(28px, 4vw, 84px);
+      font-size: clamp(18px, 1.8vw, 32px);
+      font-weight: 680;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .qualities__list li::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      width: 1px;
+      height: 1em;
+      background: rgb(255 255 255 / 38%);
+    }
+
+    .qualities__list svg {
+      width: 1.22em;
+      height: 1.22em;
+      flex: none;
+    }
+
+    .qualities.is-running .qualities__track {
+      animation: marquee 26s linear infinite;
+    }
+
+    .qualities.is-paused .qualities__track {
+      animation-play-state: paused;
+    }
+
+    .qualities__toggle {
+      display: none;
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 62px;
+      padding: 0 5px 0 13px;
+      place-items: center;
+      border: 0;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #0764e9 24%
+      );
+
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .is-running .qualities__toggle {
+      display: grid;
+    }
+
+    .qualities__toggle:focus-visible {
+      outline-color: #fff;
+      outline-offset: -4px;
+    }
+
+    .qualities__toggle svg {
+      width: 31px;
+      height: 31px;
+      border: 1px solid #ffffff80;
+      border-radius: 50%;
+      padding: 7px;
+    }
+
+    .qualities__toggle:hover svg {
+      background: #ffffff24;
+    }
+
+    .qualities__toggle .play,
+    .is-paused .qualities__toggle .pause {
+      display: none;
+    }
+
+    .is-paused .qualities__toggle .play {
+      display: block;
+    }
+
+    .qualities:not(.is-running) .qualities__track {
+      width: 100%;
+    }
+
+    .qualities:not(.is-running) .qualities__list {
+      min-width: 0;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 12px;
+    }
+
+    .qualities:not(.is-running) li {
+      flex: 0 1 auto;
+      padding: 9px 16px;
+      white-space: normal;
+    }
+
+    .qualities:not(.is-running) li::after {
+      display: none;
+    }
+
+    /* ==========================================
+       SEÇÃO DE MARCAS
+       ========================================== */
+
+    .brands {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 72px;
+      color: #fff;
+
+      background:
+        radial-gradient(
+          ellipse at 100% 16%,
+          rgba(8,117,255,.23),
+          transparent 34%
+        ),
+        #171719;
+    }
+
+    .brands .eyebrow,
+    .trust .eyebrow {
+      color: #aeb0b7;
+    }
+
+    .brands__heading {
+      max-width: 950px;
+      margin: 0 auto 42px 0;
+      font-size: clamp(35px, 5vw, 59px);
+      font-weight: 780;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+
+    .brands__heading .accent {
+      color: var(--blue-bright);
+    }
+
+    .marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 4%,
+        #000 96%,
+        transparent
+      );
+
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 4%,
+        #000 96%,
+        transparent
+      );
+    }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      animation: marquee 34s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee:hover .marquee__track,
+    .marquee:focus-within .marquee__track {
+      animation-play-state: paused;
+    }
+
+    .marquee__group {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: clamp(38px, 6vw, 76px);
+      padding: 7px clamp(38px, 6vw, 76px) 7px 0;
+    }
+
+    .brand-logo {
+      display: grid;
+      width: clamp(105px, 13vw, 148px);
+      height: 62px;
+      flex: none;
+      place-items: center;
+      font-size: clamp(14px, 2vw, 21px);
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-logo--apple {
+      width: 58px;
+    }
+
+    .brand-logo--motorola {
+      width: 115px;
+    }
+
+    .brand-logo--lg {
+      width: 112px;
+    }
+
+    .brand-logo--asus {
+      width: 112px;
+    }
+
+    .brand-logo--poco {
+      width: 95px;
+    }
+
+    .brand-logo--redmi {
+      width: 104px;
+    }
+
+    .brand-logo--samsung {
+      width: 120px;
+    }
+
+    .brand-logo--xiaomi {
+      width: 130px;
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .brands__footnote {
+      margin: 24px 0 0;
+      color: #94969e;
+      font-size: 13px;
+    }
+
+    /* ==========================================
+       SEÇÃO DE PROBLEMAS
+       ========================================== */
+
+    .issues {
+      padding: 96px 0 104px;
+      background: linear-gradient(
+        180deg,
+        #fff 0%,
+        #f1f2f5 100%
+      );
+    }
+
+    .section-heading {
+      max-width: 850px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      justify-content: center;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(36px, 5.2vw, 60px);
+      font-weight: 790;
+      letter-spacing: -.06em;
+      line-height: 1.04;
+    }
+
+    .section-heading h2 .accent {
+      color: var(--blue);
+    }
+
+    .issues__grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px 16px;
+    }
+
     .issue-card {
-      position: relative; display: flex; min-height: 184px; grid-column: span 2; align-items: center; justify-content: center;
-      padding: 36px 26px 24px; border: 1.5px solid var(--blue); border-radius: 16px; background: rgba(255,255,255,.82);
-      box-shadow: 0 7px 16px rgba(14,38,73,.06); text-align: center; transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+      position: relative;
+      display: flex;
+      min-height: 184px;
+      grid-column: span 2;
+      align-items: center;
+      justify-content: center;
+
+      padding: 36px 26px 24px;
+      border: 1.5px solid var(--blue);
+      border-radius: 16px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 7px 16px rgba(14,38,73,.06);
+      text-align: center;
+
+      transition:
+        transform .3s var(--ease),
+        box-shadow .3s var(--ease),
+        background .3s var(--ease);
     }
-    .issue-card:nth-child(4) { grid-column: 2 / span 2; }
-    .issue-card:nth-child(5) { grid-column: 4 / span 2; }
-    .issue-card:hover { transform: translateY(-5px); background: white; box-shadow: 0 16px 30px rgba(14,38,73,.12); }
-    .issue-card h3 { max-width: 260px; margin: 0; font-size: clamp(18px, 2vw, 23px); font-weight: 760; letter-spacing: -.035em; line-height: 1.12; }
-    .issue-card__x { position: absolute; top: -23px; left: 50%; display: grid; width: 46px; height: 46px; place-items: center; transform: translateX(-50%); border: 1px solid #b7d5ff; border-radius: 50%; color: #f33535; background: #e9edf2; font-size: 40px; font-weight: 500; line-height: 1; }
-    .issues__caption { margin: 31px 0 0; color: #757782; font-size: 15px; text-align: center; }
 
-    /* Part 4 — trust */
-    .trust { position: relative; overflow: hidden; padding: 83px 0 96px; color: #fff; background: radial-gradient(ellipse at 100% 0%, rgba(0,92,255,.22), transparent 34%), #171719; }
-    .trust__heading { max-width: 950px; margin-bottom: 40px; font-size: clamp(35px, 5vw, 59px); font-weight: 780; letter-spacing: -.055em; line-height: 1.02; }
-    .trust__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .trust-card { display: flex; min-height: 222px; flex-direction: column; align-items: center; justify-content: center; padding: 30px; border: 1px solid rgba(255,255,255,.76); border-radius: 16px; background: #0873f9; box-shadow: 0 14px 28px rgba(0,0,0,.16); text-align: center; transition: transform .28s var(--ease), background .28s var(--ease); }
-    .trust-card:hover { transform: translateY(-4px); background: #1680ff; }
-    .trust-card h3 { max-width: 320px; margin: 0 0 12px; font-size: clamp(23px, 3vw, 30px); font-weight: 760; letter-spacing: -.04em; line-height: 1.02; }
-    .trust-card p { max-width: 380px; margin: 0; color: rgba(255,255,255,.9); font-size: 17px; line-height: 1.25; }
-    .trust__footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 58px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.15); color: #aeb0b7; font-size: 13px; }
-    .trust__footer strong { color: #fff; }
-    .back-top { color: #fff; text-decoration-color: var(--blue); text-underline-offset: 4px; }
+    .issue-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
 
-    /* Text and cascading reveal */
-    .js .reveal-title { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(14px); transition: opacity .85s var(--ease), clip-path 1.05s var(--ease), transform .85s var(--ease); }
-    .js .reveal-title.is-visible { opacity: 1; clip-path: inset(0); transform: translateY(0); }
-    .js .cascade-item { opacity: 0; transform: translateY(32px) scale(.985); transition: opacity .65s var(--ease) var(--delay, 0ms), transform .72s var(--ease) var(--delay, 0ms); }
-    .js .cascade-item.is-visible { opacity: 1; transform: translateY(0) scale(1); }
-    .hero h1 { animation: hero-title-in 1s .16s var(--ease) both; }
-    @keyframes hero-title-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .issue-card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    .issue-card:hover {
+      transform: translateY(-5px);
+      background: white;
+      box-shadow: 0 16px 30px rgba(14,38,73,.12);
+    }
+
+    .issue-card h3 {
+      max-width: 260px;
+      margin: 0;
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 760;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .issue-card__x {
+      position: absolute;
+      top: -23px;
+      left: 50%;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 1px solid #b7d5ff;
+      border-radius: 50%;
+      color: #f33535;
+      background: #e9edf2;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .issues__caption {
+      margin: 31px 0 0;
+      color: #757782;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    /* ==========================================
+       SEÇÃO DE CONFIANÇA
+       ========================================== */
+
+    .trust {
+      position: relative;
+      overflow: hidden;
+      padding: 83px 0 96px;
+      color: #fff;
+
+      background:
+        radial-gradient(
+          ellipse at 100% 0%,
+          rgba(0,92,255,.22),
+          transparent 34%
+        ),
+        #171719;
+    }
+
+    .trust__heading {
+      max-width: 950px;
+      margin-bottom: 40px;
+      font-size: clamp(35px, 5vw, 59px);
+      font-weight: 780;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+
+    .trust__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .trust-card {
+      display: flex;
+      min-height: 222px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.76);
+      border-radius: 16px;
+      background: #0873f9;
+      box-shadow: 0 14px 28px rgba(0,0,0,.16);
+      text-align: center;
+
+      transition:
+        transform .28s var(--ease),
+        background .28s var(--ease);
+    }
+
+    .trust-card:hover {
+      transform: translateY(-4px);
+      background: #1680ff;
+    }
+
+    .trust-card h3 {
+      max-width: 320px;
+      margin: 0 0 12px;
+      font-size: clamp(23px, 3vw, 30px);
+      font-weight: 760;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+    }
+
+    .trust-card p {
+      max-width: 380px;
+      margin: 0;
+      color: rgba(255,255,255,.9);
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .trust__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 58px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      color: #aeb0b7;
+      font-size: 13px;
+    }
+
+    .trust__footer strong {
+      color: #fff;
+    }
+
+    .back-top {
+      color: #fff;
+      text-decoration-color: var(--blue);
+      text-underline-offset: 4px;
+    }
+
+    /* ==========================================
+       ANIMAÇÕES DE ENTRADA
+       ========================================== */
+
+    .js .reveal-title {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transform: translateY(14px);
+
+      transition:
+        opacity .85s var(--ease),
+        clip-path 1.05s var(--ease),
+        transform .85s var(--ease);
+    }
+
+    .js .reveal-title.is-visible {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+
+    .js .cascade-item {
+      opacity: 0;
+      transform: translateY(32px) scale(.985);
+
+      transition:
+        opacity .65s var(--ease) var(--delay, 0ms),
+        transform .72s var(--ease) var(--delay, 0ms);
+    }
+
+    .js .cascade-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero h1 {
+      animation: hero-title-in 1s .16s var(--ease) both;
+    }
+
+    @keyframes hero-title-in {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================
+       RESPONSIVIDADE — TABLETS E CELULARES
+       ========================================== */
 
     @media (max-width: 760px) {
-      .wrap { width: min(calc(100% - 40px), var(--content)); }
-      .hero { min-height: min(840px, 96svh); align-items: flex-start; }
-      .hero::before { background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 54%, rgba(255,255,255,.76) 73%, rgba(255,255,255,.2) 88%, rgba(255,255,255,.04) 100%); }
-      .hero__content { padding-block: 34px 360px; }
-      .brand-lockup { margin-bottom: 38px; }
-      .hero h1 { max-width: 560px; font-size: clamp(48px, 12vw, 70px); }
-      .hero__description { max-width: 400px; }
-      .brands { padding: 64px 0 60px; }
-      .brands__heading { margin-bottom: 31px; font-size: clamp(34px, 8vw, 48px); }
-      .marquee__track { animation-duration: 29s; }
-      .issues { padding: 78px 0 82px; }
-      .section-heading { margin-bottom: 44px; }
-      .issues__grid { grid-template-columns: repeat(2, 1fr); gap: 26px 13px; }
-      .issue-card, .issue-card:nth-child(4), .issue-card:nth-child(5) { min-height: 164px; grid-column: auto; padding-inline: 14px; }
-      .issue-card:last-child { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
-      .issue-card h3 { font-size: clamp(17px, 4.4vw, 21px); }
-      .trust { padding: 70px 0 72px; }
-      .trust__heading { margin-bottom: 30px; font-size: clamp(35px, 8vw, 49px); }
-      .trust__grid { gap: 12px; }
-      .trust-card { min-height: 202px; padding: 22px 15px; }
-      .trust-card h3 { font-size: clamp(20px, 5vw, 25px); }
-      .trust-card p { font-size: 15px; }
+
+      .wrap {
+        width: min(calc(100% - 40px), var(--content));
+      }
+
+      .brands {
+        padding: 64px 0 60px;
+      }
+
+      .brands__heading {
+        margin-bottom: 31px;
+        font-size: clamp(34px, 8vw, 48px);
+      }
+
+      .marquee__track {
+        animation-duration: 29s;
+      }
+
+      .issues {
+        padding: 78px 0 82px;
+      }
+
+      .section-heading {
+        margin-bottom: 44px;
+      }
+
+      .issues__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 26px 13px;
+      }
+
+      .issue-card,
+      .issue-card:nth-child(4),
+      .issue-card:nth-child(5) {
+        min-height: 164px;
+        grid-column: auto;
+        padding-inline: 14px;
+      }
+
+      .issue-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 7px);
+        justify-self: center;
+      }
+
+      .issue-card h3 {
+        font-size: clamp(17px, 4.4vw, 21px);
+      }
+
+      .trust {
+        padding: 70px 0 72px;
+      }
+
+      .trust__heading {
+        margin-bottom: 30px;
+        font-size: clamp(35px, 8vw, 49px);
+      }
+
+      .trust__grid {
+        gap: 12px;
+      }
+
+      .trust-card {
+        min-height: 202px;
+        padding: 22px 15px;
+      }
+
+      .trust-card h3 {
+        font-size: clamp(20px, 5vw, 25px);
+      }
+
+      .trust-card p {
+        font-size: 15px;
+      }
     }
+
     @media (max-width: 480px) {
-      .wrap { width: calc(100% - 48px); }
-      .hero { min-height: 94svh; align-items: flex-start; background: #fff; }
-      .hero::before, .hero::after { background: none; }
-      .hero__visual img { object-fit: contain; object-position: center top; }
-      .hero__content { width: calc(100% - 48px); max-width: none; margin: 120vw auto 0; padding: 0 0 34px; }
-      .hero__kicker, .eyebrow { font-size: 8px; letter-spacing: .11em; }
-      .hero h1 { max-width: 310px; margin-left: 0; font-size: clamp(39px, 11vw, 46px); }
-      .hero__description { max-width: 330px; margin-left: 0; font-size: 17px; }
-      .button { min-height: 54px; padding-inline: 23px; font-size: 15px; }
-      .brands__heading, .trust__heading { font-size: 36px; }
-      .brand-logo { height: 52px; }
-      .brand-logo--apple { width: 50px; }
-      .brand-logo--motorola { width: 100px; }
-      .brand-logo--lg, .brand-logo--asus { width: 94px; }
-      .brand-logo--poco { width: 80px; }
-      .brand-logo--redmi { width: 91px; }
-      .brand-logo--samsung { width: 105px; }
-      .brand-logo--xiaomi { width: 115px; }
-      .section-heading h2 { font-size: 36px; }
-      .issues__grid { gap: 25px 10px; }
-      .issue-card, .issue-card:nth-child(4), .issue-card:nth-child(5) { min-height: 146px; padding-inline: 10px; border-radius: 13px; }
-      .issue-card:last-child { width: calc(50% - 5px); }
-      .issue-card h3 { font-size: 16px; }
-      .issue-card__x { width: 42px; height: 42px; top: -21px; font-size: 36px; }
-      .trust__grid { grid-template-columns: 1fr; gap: 12px; }
-      .trust-card { min-height: 166px; }
-      .trust-card h3 { font-size: 25px; }
-      .trust-card p { max-width: 310px; font-size: 15px; }
-      .trust__footer { align-items: flex-start; flex-direction: column; }
+
+      .wrap {
+        width: calc(100% - 48px);
+      }
+
+      .eyebrow {
+        font-size: 8px;
+        letter-spacing: .11em;
+      }
+
+      .brands__heading,
+      .trust__heading {
+        font-size: 36px;
+      }
+
+      .brand-logo {
+        height: 52px;
+      }
+
+      .brand-logo--apple {
+        width: 50px;
+      }
+
+      .brand-logo--motorola {
+        width: 100px;
+      }
+
+      .brand-logo--lg,
+      .brand-logo--asus {
+        width: 94px;
+      }
+
+      .brand-logo--poco {
+        width: 80px;
+      }
+
+      .brand-logo--redmi {
+        width: 91px;
+      }
+
+      .brand-logo--samsung {
+        width: 105px;
+      }
+
+      .brand-logo--xiaomi {
+        width: 115px;
+      }
+
+      .section-heading h2 {
+        font-size: 36px;
+      }
+
+      .issues__grid {
+        gap: 25px 10px;
+      }
+
+      .issue-card,
+      .issue-card:nth-child(4),
+      .issue-card:nth-child(5) {
+        min-height: 146px;
+        padding-inline: 10px;
+        border-radius: 13px;
+      }
+
+      .issue-card:last-child {
+        width: calc(50% - 5px);
+      }
+
+      .issue-card h3 {
+        font-size: 16px;
+      }
+
+      .issue-card__x {
+        width: 42px;
+        height: 42px;
+        top: -21px;
+        font-size: 36px;
+      }
+
+      .trust__grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .trust-card {
+        min-height: 166px;
+      }
+
+      .trust-card h3 {
+        font-size: 25px;
+      }
+
+      .trust-card p {
+        max-width: 310px;
+        font-size: 15px;
+      }
+
+      .trust__footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
+
+    /* ==========================================
+       PRIMEIRA SEÇÃO — VÍDEO MOBILE
+       ========================================== */
+
+    @media (max-aspect-ratio: 1/1) {
+
+      .hero {
+        --night: #000;
+      }
+
+      .js .hero.has-video::after {
+        height: 135vh;
+        height: 135svh;
+      }
+
+      .hero__stage {
+        grid-template-rows: auto 1fr auto;
+        justify-items: center;
+        background: #000;
+        text-align: center;
+      }
+
+      .hero__visual {
+        position: relative;
+        width: min(100vw, 54vh);
+        width: min(100vw, 54svh, max(180px, 90svh - 258px));
+        aspect-ratio: 1/1.13;
+        align-self: start;
+      }
+
+      .hero__visual video {
+        inset: 0;
+        width: 100%;
+        aspect-ratio: 9/16;
+        transform: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .hero__visual::after {
+        background: linear-gradient(
+          0deg,
+          #000,
+          transparent 10%
+        );
+      }
+
+      .hero__content {
+        width: 94%;
+        padding: 12px 0 20px;
+      }
+
+      /* O vídeo mobile já possui o logo XMK */
+
+      .hero .brand-lockup {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .hero__kicker {
+        justify-content: center;
+        gap: 9px;
+        margin-bottom: 13px;
+        font-size: clamp(8px, 2.25vw, 11px);
+        letter-spacing: .17em;
+      }
+
+      .hero__kicker::before {
+        height: 14px;
+        width: 3px;
+      }
+
+      .hero h1 {
+        margin-bottom: 15px;
+        font-size: clamp(26px, min(9.05vw, 5.4svh), 58px);
+        line-height: 1.07;
+      }
+
+      .hero h1 br {
+        display: none;
+      }
+
+      .hero__description {
+        max-width: min(90%, 22em);
+        margin: 0 auto 22px;
+        font-size: clamp(15px, 4.25vw, 20px);
+      }
+
+      .hero .button {
+        min-height: 52px;
+        font-size: 16px;
+        padding: 0 24px;
+      }
+
+      .hero__cue {
+        position: static;
+        transform: none;
+        width: 34px;
+        height: 34px;
+        margin: 0 0 max(15px, env(safe-area-inset-bottom));
+      }
+
+      .qualities.is-running .qualities__track {
+        animation-duration: 20s;
+      }
+    }
+
+    @media (min-aspect-ratio: 54/100)
+      and (max-aspect-ratio: 1/1) {
+
+      .hero__visual {
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 10%,
+          #000 94%,
+          transparent
+        );
+
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 10%,
+          #000 94%,
+          transparent
+        );
+      }
+    }
+
+    @media (max-aspect-ratio: 1/1)
+      and (max-height: 920px) {
+
+      .hero__content {
+        padding-block: 8px 14px;
+      }
+
+      .hero__kicker {
+        margin-bottom: 11px;
+      }
+
+      .hero h1 {
+        margin-bottom: 12px;
+      }
+
+      .hero__description {
+        margin-bottom: 17px;
+        font-size: clamp(15px, 4.2vw, 17px);
+      }
+
+      .hero .button {
+        min-height: 50px;
+      }
+
+      .hero__cue {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (max-aspect-ratio: 1/1)
+      and (max-height: 795px) {
+
+      .hero__content {
+        padding-block: 4px 12px;
+      }
+
+      .hero__kicker {
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        margin-bottom: 10px;
+      }
+
+      .hero__description {
+        margin-bottom: 15px;
+        font-size: 15px;
+      }
+
+      .hero .button {
+        min-height: 46px;
+        font-size: 15px;
+      }
+
+      .hero__cue {
+        width: 29px;
+        height: 29px;
+        margin-bottom: 10px;
+      }
+    }
+
+    /* Monitores ultrawide */
+
+    @media (min-aspect-ratio: 21/10) {
+
+      .hero__visual video {
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 25%,
+          #000 92%,
+          transparent
+        );
+
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 25%,
+          #000 92%,
+          transparent
+        );
+      }
+    }
+
+    /* Celulares na horizontal */
+
+    @media (aspect-ratio > 1/1)
+      and (max-height: 660px) {
+
+      .hero__content {
+        width: 89%;
+        padding-block: 24px;
+      }
+
+      .brand-lockup {
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: min(6vw, 9.2vh);
+        margin-bottom: 14px;
+      }
+
+      .hero__kicker {
+        margin-bottom: 12px;
+        font-size: 9px;
+        letter-spacing: .14em;
+      }
+
+      .hero__description {
+        max-width: 38vw;
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+
+      .hero .button {
+        min-height: 46px;
+        font-size: 15px;
+        padding: 0 21px;
+      }
+
+      .hero__cue {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (aspect-ratio > 1/1)
+      and (max-height: 480px) {
+
+      .hero__content {
+        padding-block: 10px;
+      }
+
+      .hero .brand-lockup {
+        display: none;
+      }
+
+      .hero__kicker {
+        font-size: clamp(7px, 1.15vw, 9px);
+        margin-bottom: 9px;
+        gap: 7px;
+        letter-spacing: .09em;
+      }
+
+      .hero__kicker::before {
+        height: 12px;
+      }
+
+      .hero h1 {
+        font-size: min(6.3vw, 10.25vh);
+        margin-bottom: 10px;
+      }
+
+      .hero__description {
+        font-size: clamp(12px, 1.9vw, 15px);
+        margin-bottom: 14px;
+      }
+
+      .hero .button {
+        min-height: 42px;
+        font-size: clamp(11px, 1.8vw, 14px);
+        padding-inline: 15px;
+        gap: 7px;
+      }
+
+      .hero__cue {
+        width: 27px;
+        height: 27px;
+        bottom: 8px;
+      }
+    }
+
+    /* Caso o vídeo não carregue */
+
+    .hero.no-video .hero__visual {
+      display: none;
+    }
+
+    .hero.no-video .brand-lockup {
+      position: static;
+      display: inline-flex;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    .hero.no-video .hero__stage {
+      display: grid;
+      grid-template-rows: auto;
+      min-height: 84svh;
+    }
+
+    .hero.no-video .hero__content {
+      text-align: center;
+    }
+
+    .hero.no-video .hero__kicker {
+      justify-content: center;
+    }
+
+    .hero.no-video .hero__description {
+      max-width: min(94%, 22em);
+      margin-inline: auto;
+    }
+
+    /* Acessibilidade */
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .js .reveal-title, .js .cascade-item { opacity: 1; clip-path: none; transform: none; }
+
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-delay: 0s !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .js .reveal-title,
+      .js .cascade-item {
+        opacity: 1;
+        clip-path: none;
+        transform: none;
+      }
     }
   </style>
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+  </script>
 </head>
+
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <a class="skip-link" href="#conteudo">
+    Pular para o conteúdo
+  </a>
+
   <main id="conteudo">
+
+    <!-- ======================================
+         PRIMEIRA SEÇÃO — VÍDEO IMERSIVO
+         ====================================== -->
+
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero__visual" aria-hidden="true">
-        <source media="(max-width: 480px)" srcset="assets/xmk-hero-mobile.png">
-        <img src="assets/xmk-oficina.png" alt="">
-      </picture>
-      <div class="wrap hero__content">
-        <div class="brand-lockup" aria-label="XMK Cell">
-          <span class="brand-lockup__mark" aria-hidden="true">X</span>
-          <span class="brand-lockup__name">MK <span>CELL</span></span>
+
+      <div class="hero__stage">
+
+        <div class="hero__visual" aria-hidden="true">
+
+          <!-- Vídeos hospedados na pasta assets -->
+
+          <video
+            muted
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+            tabindex="-1"
+            data-landscape="assets/XMK-Entrada.mp4"
+            data-portrait="assets/XMK-Preto%20(1).mp4">
+          </video>
+
+          <noscript>
+            <video
+              muted
+              playsinline
+              preload="metadata"
+              tabindex="-1">
+
+              <source
+                media="(max-aspect-ratio: 1/1)"
+                src="assets/XMK-Preto%20(1).mp4#t=5.4"
+                type="video/mp4">
+
+              <source
+                src="assets/XMK-Entrada.mp4#t=5.4"
+                type="video/mp4">
+
+            </video>
+          </noscript>
+
         </div>
-        <p class="hero__kicker">Assistência técnica e eletrônicos</p>
-        <h1 id="hero-title">Seu celular<br>quebrou?<span class="accent">A XMK Cell<br>resolve.</span></h1>
-        <p class="hero__description">Conserto rápido e seguro para seu celular, sem complicação.</p>
-        <a class="button" href="#problemas">Solicitar orçamento <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+        <!-- Texto original da primeira seção -->
+
+        <div class="wrap hero__content">
+
+          <div class="brand-lockup" aria-label="XMK Cell">
+
+            <span
+              class="brand-lockup__mark"
+              aria-hidden="true">X</span>
+
+            <span class="brand-lockup__name">
+              MK <span>CELL</span>
+            </span>
+
+          </div>
+
+          <p class="hero__kicker">
+            Assistência técnica e eletrônicos
+          </p>
+
+          <h1 id="hero-title">
+            Seu celular<br> quebrou?
+            <span class="accent">
+              A XMK Cell<br> resolve.
+            </span>
+          </h1>
+
+          <p class="hero__description">
+            Conserto rápido e seguro para seu celular, sem complicação.
+          </p>
+
+          <a class="button" href="#problemas">
+
+            Solicitar orçamento
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true">
+
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            </svg>
+
+          </a>
+
+        </div>
+
+        <!-- Indicador animado de progresso -->
+
+        <a
+          class="hero__cue"
+          href="#qualidades"
+          aria-label="Ver diferenciais da XMK Cell">
+
+          <svg
+            viewBox="0 0 44 44"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true">
+
+            <circle
+              cx="22"
+              cy="22"
+              r="20"
+              stroke-opacity=".42"
+              stroke-width="1.5"/>
+
+            <circle
+              class="hero__progress"
+              cx="22"
+              cy="22"
+              r="20"
+              pathLength="100"
+              stroke-width="2.5"
+              transform="rotate(-90 22 22)"/>
+
+            <path
+              d="m16 20 6 6 6-6"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+          </svg>
+
+        </a>
+
       </div>
+
     </section>
+
+    <!-- ======================================
+         FAIXA CONTÍNUA DE DIFERENCIAIS
+         ====================================== -->
+
+    <section
+      id="qualidades"
+      class="qualities"
+      aria-label="Qualidade do serviço da XMK Cell">
+
+      <div class="qualities__track">
+
+        <ul class="qualities__list">
+
+          <li>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <circle cx="10.5" cy="10.5" r="7.5"/>
+
+              <path d="m16 16 5 5M7.5 10.5l2 2 4-4"/>
+
+            </svg>
+
+            Diagnóstico especializado
+
+          </li>
+
+          <li>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/>
+
+            </svg>
+
+            Orçamento transparente
+
+          </li>
+
+          <li>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+
+              <path d="m12 2 8 3v6c0 4.5-3.6 8.5-8 11-4.4-2.5-8-6.5-8-11V5z"/>
+
+              <path d="m8.5 11.5 2.5 2.4 4.5-4.8"/>
+
+            </svg>
+
+            Serviço com garantia
+
+          </li>
+
+        </ul>
+
+      </div>
+
+      <button
+        class="qualities__toggle"
+        type="button"
+        aria-label="Pausar faixa de serviços">
+
+        <svg
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          aria-hidden="true">
+
+          <path
+            class="pause"
+            d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+
+          <path
+            class="play"
+            d="M3 1 15 8 3 15Z"/>
+
+        </svg>
+
+      </button>
+
+    </section>
+
+    <!-- ======================================
+         SEÇÃO DAS MARCAS
+         ====================================== -->
 
     <section class="brands" aria-labelledby="brands-title">
+
       <div class="wrap">
-        <p class="eyebrow">Consertamos as principais marcas</p>
-        <h2 id="brands-title" class="brands__heading reveal-title">Seu celular pode ser de diferentes <span class="accent">marcas e modelos.</span> A XMK Cell está preparada para encontrar a solução.</h2>
+
+        <p class="eyebrow">
+          Consertamos as principais marcas
+        </p>
+
+        <h2
+          id="brands-title"
+          class="brands__heading reveal-title">
+
+          Seu celular pode ser de diferentes
+          <span class="accent">marcas e modelos.</span>
+          A XMK Cell está preparada para encontrar a solução.
+
+        </h2>
+
       </div>
-      <div class="marquee" aria-label="Marcas atendidas: Apple, Samsung, Motorola, Xiaomi, Redmi, LG, Asus e Poco">
+
+      <div
+        class="marquee"
+        aria-label="Marcas atendidas: Apple, Samsung, Motorola, Xiaomi, Redmi, LG, Asus e Poco">
+
         <div class="marquee__track">
+
           <div class="marquee__group">
-            <span class="brand-logo brand-logo--apple"><img src="assets/apple.png" alt="Apple"></span>
-            <span class="brand-logo brand-logo--samsung"><img src="assets/samsung.png" alt="Samsung"></span>
-            <span class="brand-logo brand-logo--motorola"><img src="assets/motorola.png" alt="Motorola"></span>
-            <span class="brand-logo brand-logo--xiaomi"><img src="assets/xiaomi.png" alt="Xiaomi"></span>
-            <span class="brand-logo brand-logo--redmi"><img src="assets/redmi.png" alt="Redmi"></span>
-            <span class="brand-logo brand-logo--lg"><img src="assets/lg.png" alt="LG"></span>
-            <span class="brand-logo brand-logo--asus"><img src="assets/asus.png" alt="Asus"></span>
-            <span class="brand-logo brand-logo--poco"><img src="assets/poco.png" alt="Poco"></span>
+
+            <span class="brand-logo brand-logo--apple">
+              <img src="assets/apple.png" alt="Apple">
+            </span>
+
+            <span class="brand-logo brand-logo--samsung">
+              <img src="assets/samsung.png" alt="Samsung">
+            </span>
+
+            <span class="brand-logo brand-logo--motorola">
+              <img src="assets/motorola.png" alt="Motorola">
+            </span>
+
+            <span class="brand-logo brand-logo--xiaomi">
+              <img src="assets/xiaomi.png" alt="Xiaomi">
+            </span>
+
+            <span class="brand-logo brand-logo--redmi">
+              <img src="assets/redmi.png" alt="Redmi">
+            </span>
+
+            <span class="brand-logo brand-logo--lg">
+              <img src="assets/lg.png" alt="LG">
+            </span>
+
+            <span class="brand-logo brand-logo--asus">
+              <img src="assets/asus.png" alt="Asus">
+            </span>
+
+            <span class="brand-logo brand-logo--poco">
+              <img src="assets/poco.png" alt="Poco">
+            </span>
+
           </div>
+
           <div class="marquee__group" aria-hidden="true">
-            <span class="brand-logo brand-logo--apple"><img src="assets/apple.png" alt=""></span>
-            <span class="brand-logo brand-logo--samsung"><img src="assets/samsung.png" alt=""></span>
-            <span class="brand-logo brand-logo--motorola"><img src="assets/motorola.png" alt=""></span>
-            <span class="brand-logo brand-logo--xiaomi"><img src="assets/xiaomi.png" alt=""></span>
-            <span class="brand-logo brand-logo--redmi"><img src="assets/redmi.png" alt=""></span>
-            <span class="brand-logo brand-logo--lg"><img src="assets/lg.png" alt=""></span>
-            <span class="brand-logo brand-logo--asus"><img src="assets/asus.png" alt=""></span>
-            <span class="brand-logo brand-logo--poco"><img src="assets/poco.png" alt=""></span>
+
+            <span class="brand-logo brand-logo--apple">
+              <img src="assets/apple.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--samsung">
+              <img src="assets/samsung.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--motorola">
+              <img src="assets/motorola.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--xiaomi">
+              <img src="assets/xiaomi.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--redmi">
+              <img src="assets/redmi.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--lg">
+              <img src="assets/lg.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--asus">
+              <img src="assets/asus.png" alt="">
+            </span>
+
+            <span class="brand-logo brand-logo--poco">
+              <img src="assets/poco.png" alt="">
+            </span>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="issues" id="problemas" aria-labelledby="issues-title">
+    <!-- ======================================
+         PROBLEMAS DOS APARELHOS
+         ====================================== -->
+
+    <section
+      class="issues"
+      id="problemas"
+      aria-labelledby="issues-title">
+
       <div class="wrap">
+
         <header class="section-heading">
-          <p class="eyebrow">Reparo para o que você precisa</p>
-          <h2 id="issues-title" class="reveal-title">Seu aparelho está com <span class="accent">algum desses problemas?</span></h2>
+
+          <p class="eyebrow">
+            Reparo para o que você precisa
+          </p>
+
+          <h2 id="issues-title" class="reveal-title">
+
+            Seu aparelho está com
+            <span class="accent">algum desses problemas?</span>
+
+          </h2>
+
         </header>
+
         <div class="issues__grid">
-          <article class="issue-card cascade-item" style="--delay: 0ms"><span class="issue-card__x" aria-hidden="true">×</span><h3>Tela quebrada</h3></article>
-          <article class="issue-card cascade-item" style="--delay: 100ms"><span class="issue-card__x" aria-hidden="true">×</span><h3>Bateria descarregando rápido</h3></article>
-          <article class="issue-card cascade-item" style="--delay: 200ms"><span class="issue-card__x" aria-hidden="true">×</span><h3>Não está carregando</h3></article>
-          <article class="issue-card cascade-item" style="--delay: 300ms"><span class="issue-card__x" aria-hidden="true">×</span><h3>Câmera ou áudio com problema</h3></article>
-          <article class="issue-card cascade-item" style="--delay: 400ms"><span class="issue-card__x" aria-hidden="true">×</span><h3>Celular não liga</h3></article>
+
+          <article
+            class="issue-card cascade-item"
+            style="--delay: 0ms">
+
+            <span class="issue-card__x" aria-hidden="true">
+              ×
+            </span>
+
+            <h3>Tela quebrada</h3>
+
+          </article>
+
+          <article
+            class="issue-card cascade-item"
+            style="--delay: 100ms">
+
+            <span class="issue-card__x" aria-hidden="true">
+              ×
+            </span>
+
+            <h3>Bateria descarregando rápido</h3>
+
+          </article>
+
+          <article
+            class="issue-card cascade-item"
+            style="--delay: 200ms">
+
+            <span class="issue-card__x" aria-hidden="true">
+              ×
+            </span>
+
+            <h3>Não está carregando</h3>
+
+          </article>
+
+          <article
+            class="issue-card cascade-item"
+            style="--delay: 300ms">
+
+            <span class="issue-card__x" aria-hidden="true">
+              ×
+            </span>
+
+            <h3>Câmera ou áudio com problema</h3>
+
+          </article>
+
+          <article
+            class="issue-card cascade-item"
+            style="--delay: 400ms">
+
+            <span class="issue-card__x" aria-hidden="true">
+              ×
+            </span>
+
+            <h3>Celular não liga</h3>
+
+          </article>
+
         </div>
-        <p class="issues__caption reveal-title">Uma avaliação cuidadosa ajuda a encontrar o reparo certo.</p>
+
+        <p class="issues__caption reveal-title">
+          Uma avaliação cuidadosa ajuda a encontrar o reparo certo.
+        </p>
+
       </div>
+
     </section>
 
-    <section class="trust" id="avaliacao" aria-labelledby="trust-title">
+    <!-- ======================================
+         CONFIANÇA E QUALIDADE XMK
+         ====================================== -->
+
+    <section
+      class="trust"
+      id="avaliacao"
+      aria-labelledby="trust-title">
+
       <div class="wrap">
-        <p class="eyebrow">Seu celular em boas mãos</p>
-        <h2 id="trust-title" class="trust__heading reveal-title">Na XMK Cell, cada aparelho passa por uma análise técnica antes do reparo.</h2>
+
+        <p class="eyebrow">
+          Seu celular em boas mãos
+        </p>
+
+        <h2
+          id="trust-title"
+          class="trust__heading reveal-title">
+
+          Na XMK Cell, cada aparelho passa por uma análise
+          técnica antes do reparo.
+
+        </h2>
+
         <div class="trust__grid">
-          <article class="trust-card cascade-item" style="--delay: 0ms"><h3>Diagnóstico<br>especializado</h3><p>Identificamos a origem do problema antes de iniciar o serviço.</p></article>
-          <article class="trust-card cascade-item" style="--delay: 110ms"><h3>Transparência<br>no orçamento</h3><p>Você entende o que precisa ser feito antes de aprovar o reparo.</p></article>
-          <article class="trust-card cascade-item" style="--delay: 220ms"><h3>Mão de obra<br>qualificada</h3><p>Equipamentos e ferramentas adequadas para cada tipo de manutenção.</p></article>
-          <article class="trust-card cascade-item" style="--delay: 330ms"><h3>Serviço com<br>garantia</h3><p>Mais segurança depois do reparo.</p></article>
+
+          <article
+            class="trust-card cascade-item"
+            style="--delay: 0ms">
+
+            <h3>
+              Diagnóstico<br>especializado
+            </h3>
+
+            <p>
+              Identificamos a origem do problema antes de iniciar o serviço.
+            </p>
+
+          </article>
+
+          <article
+            class="trust-card cascade-item"
+            style="--delay: 110ms">
+
+            <h3>
+              Transparência<br>no orçamento
+            </h3>
+
+            <p>
+              Você entende o que precisa ser feito antes de aprovar o reparo.
+            </p>
+
+          </article>
+
+          <article
+            class="trust-card cascade-item"
+            style="--delay: 220ms">
+
+            <h3>
+              Mão de obra<br>qualificada
+            </h3>
+
+            <p>
+              Equipamentos e ferramentas adequadas para cada tipo de manutenção.
+            </p>
+
+          </article>
+
+          <article
+            class="trust-card cascade-item"
+            style="--delay: 330ms">
+
+            <h3>
+              Serviço com<br>garantia
+            </h3>
+
+            <p>
+              Mais segurança depois do reparo.
+            </p>
+
+          </article>
+
         </div>
-        <footer class="trust__footer"><span><strong>XMK CELL</strong> · Assistência técnica e eletrônicos</span><a class="back-top" href="#conteudo">Voltar ao topo ↑</a></footer>
+
+        <footer class="trust__footer">
+
+          <span>
+            <strong>XMK CELL</strong> · Assistência técnica e eletrônicos
+          </span>
+
+          <a class="back-top" href="#conteudo">
+            Voltar ao topo ↑
+          </a>
+
+        </footer>
+
       </div>
+
     </section>
+
   </main>
+
+  <!-- ========================================
+       JAVASCRIPT — ANIMAÇÕES DO SITE
+       ======================================== -->
+
   <script>
     (() => {
-      const reveals = [...document.querySelectorAll('.reveal-title, .cascade-item')];
-      const showVisible = () => {
-        const limit = window.innerHeight + 30;
-        reveals.forEach((element) => {
-          const bounds = element.getBoundingClientRect();
-          if (bounds.top < limit && bounds.bottom > -30) element.classList.add('is-visible');
+
+      const hero = document.querySelector('.hero');
+
+      const stage = hero.querySelector('.hero__stage');
+
+      const video = hero.querySelector('video');
+
+      const ring = hero.querySelector('.hero__progress');
+
+      const portrait = matchMedia(
+        '(max-aspect-ratio: 1/1)'
+      );
+
+      const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      );
+
+      /* ======================================
+         CONFIGURAÇÃO DA ANIMAÇÃO DO CELULAR
+         ====================================== */
+
+      // Momento em que o celular aparece quebrado.
+
+      const broken = 0.8;
+
+      // Momento em que o celular aparece restaurado.
+
+      const repaired = 5.4;
+
+      let target = broken;
+      let frame = 0;
+      let entering = false;
+      let firstLoad = true;
+
+      /* Atualização dos quadros do vídeo */
+
+      function seek() {
+
+        if (
+          entering ||
+          video.seeking ||
+          !video.readyState ||
+          video.error
+        ) {
+          return;
+        }
+
+        if (
+          Math.abs(video.currentTime - target) > 1 / 60
+        ) {
+          video.currentTime = target;
+        }
+      }
+
+      /* ======================================
+         SINCRONIZAÇÃO DO VÍDEO COM O SCROLL
+         ====================================== */
+
+      function updateScene() {
+
+        frame = 0;
+
+        const bounds = hero.getBoundingClientRect();
+
+        const distance =
+          bounds.height -
+          stage.getBoundingClientRect().height;
+
+        const position = distance > 0
+          ? -bounds.top / distance
+          : 0;
+
+        // Reserva o trecho final para mostrar o celular restaurado.
+
+        const progress = Math.min(
+          1,
+          Math.max(0, position / .94)
+        );
+
+        target = reduced.matches
+          ? repaired
+          : broken + progress * (repaired - broken);
+
+        // Atualiza o círculo de progresso.
+
+        ring.style.strokeDashoffset =
+          100 * (1 - progress);
+
+        // Controla a entrada inicial do celular.
+
+        if (entering) {
+
+          if (
+            !reduced.matches &&
+            progress === 0 &&
+            video.currentTime < broken
+          ) {
+
+            schedule();
+
+            return;
+          }
+
+          entering = false;
+
+          video.pause();
+        }
+
+        seek();
+      }
+
+      function schedule() {
+
+        if (!frame) {
+
+          frame = requestAnimationFrame(updateScene);
+
+        }
+      }
+
+      /* ======================================
+         SELEÇÃO AUTOMÁTICA DO VÍDEO
+         ====================================== */
+
+      function selectVideo() {
+
+        entering = false;
+
+        video.pause();
+
+        hero.classList.remove('no-video');
+
+        hero.classList.toggle(
+          'has-video',
+          !reduced.matches
+        );
+
+        // Mobile vertical ou desktop horizontal.
+
+        video.src = portrait.matches
+          ? video.dataset.portrait
+          : video.dataset.landscape;
+
+        video.load();
+      }
+
+      /* ======================================
+         REPRODUÇÃO DA ENTRADA INICIAL
+         ====================================== */
+
+      video.addEventListener('loadedmetadata', () => {
+
+        entering =
+          firstLoad &&
+          !reduced.matches &&
+          hero.getBoundingClientRect().top >= 0;
+
+        firstLoad = false;
+
+        if (entering) {
+
+          video.play().catch(() => {
+
+            // Caso o navegador bloqueie o autoplay.
+
+            entering = false;
+
+            schedule();
+
+          });
+        }
+
+        schedule();
+      });
+
+      video.addEventListener('seeked', seek);
+
+      video.addEventListener('loadeddata', schedule);
+
+      video.addEventListener('pause', () => {
+
+        if (entering) {
+
+          entering = false;
+
+          schedule();
+        }
+      });
+
+      // Mantém o site navegável se o MP4 não carregar.
+
+      video.addEventListener('error', () => {
+
+        entering = false;
+
+        hero.classList.remove('has-video');
+
+        hero.classList.add('no-video');
+
+      });
+
+      /* ======================================
+         FAIXA INFINITA DE DIFERENCIAIS
+         ====================================== */
+
+      const strip = document.querySelector('.qualities');
+
+      const list = strip.querySelector('ul');
+
+      const toggle = strip.querySelector('button');
+
+      const copy = list.cloneNode(true);
+
+      copy.setAttribute('aria-hidden', 'true');
+
+      function applyMotion() {
+
+        const animate = !reduced.matches;
+
+        hero.classList.toggle(
+          'has-video',
+          animate && !video.error
+        );
+
+        strip.classList.toggle(
+          'is-running',
+          animate
+        );
+
+        if (animate) {
+
+          list.after(copy);
+
+        } else {
+
+          copy.remove();
+
+        }
+
+        schedule();
+      }
+
+      // Pausar e retomar a faixa.
+
+      toggle.addEventListener('click', () => {
+
+        const paused = strip.classList.toggle(
+          'is-paused'
+        );
+
+        toggle.setAttribute(
+          'aria-label',
+          paused
+            ? 'Retomar faixa de serviços'
+            : 'Pausar faixa de serviços'
+        );
+
+      });
+
+      /* ======================================
+         EVENTOS DE ROLAGEM E REDIMENSIONAMENTO
+         ====================================== */
+
+      portrait.addEventListener(
+        'change',
+        selectVideo
+      );
+
+      reduced.addEventListener(
+        'change',
+        applyMotion
+      );
+
+      window.addEventListener(
+        'scroll',
+        schedule,
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'resize',
+        schedule
+      );
+
+      window.addEventListener(
+        'pageshow',
+        schedule
+      );
+
+      // Inicialização da primeira seção.
+
+      selectVideo();
+
+      applyMotion();
+
+      /* ======================================
+         PROTEÇÃO DAS IMAGENS DAS MARCAS
+         ====================================== */
+
+      const names = [
+        ...document.querySelectorAll(
+          '.marquee__group:first-child img'
+        )
+      ].map(img => img.alt);
+
+      document.querySelectorAll(
+        '.marquee__group'
+      ).forEach(group => {
+
+        group.querySelectorAll('img').forEach(
+          (img, index) => {
+
+            const showName = () => {
+              img.replaceWith(names[index]);
+            };
+
+            if (img.complete && !img.naturalWidth) {
+
+              showName();
+
+            } else {
+
+              img.addEventListener(
+                'error',
+                showName,
+                { once: true }
+              );
+
+            }
+          }
+        );
+      });
+
+      /* ======================================
+         ANIMAÇÕES DAS DEMAIS SEÇÕES
+         ====================================== */
+
+      const reveals = document.querySelectorAll(
+        '.reveal-title, .cascade-item'
+      );
+
+      if ('IntersectionObserver' in window) {
+
+        const observer = new IntersectionObserver(
+
+          entries => {
+
+            for (const entry of entries) {
+
+              if (!entry.isIntersecting) {
+                continue;
+              }
+
+              entry.target.classList.add(
+                'is-visible'
+              );
+
+              observer.unobserve(entry.target);
+
+            }
+          },
+
+          {
+            rootMargin: '30px 0px'
+          }
+
+        );
+
+        reveals.forEach(element => {
+
+          observer.observe(element);
+
         });
-      };
-      window.addEventListener('scroll', showVisible, { passive: true });
-      window.addEventListener('resize', showVisible);
-      showVisible();
+
+      } else {
+
+        reveals.forEach(element => {
+
+          element.classList.add('is-visible');
+
+        });
+
+      }
+
     })();
   </script>
+
 </body>
 </html>
